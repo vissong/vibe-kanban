@@ -1,6 +1,7 @@
 import { useCallback, useMemo } from 'react';
 import { useQuery, keepPreviousData } from '@tanstack/react-query';
 import { useJsonPatchWsStream } from '@/hooks/useJsonPatchWsStream';
+import { apiPath } from '@/lib/basePath';
 import type {
   WorkspaceWithStatus,
   WorkspaceSummary,
@@ -88,7 +89,7 @@ async function fetchWorkspaceSummariesByArchived(
   archived: boolean
 ): Promise<Map<string, WorkspaceSummary>> {
   try {
-    const response = await fetch('/api/task-attempts/summary', {
+    const response = await fetch(apiPath('/api/task-attempts/summary'), {
       method: 'POST',
       headers: { 'Content-Type': 'application/json' },
       body: JSON.stringify({ archived }),
