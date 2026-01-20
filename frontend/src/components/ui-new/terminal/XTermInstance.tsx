@@ -7,6 +7,7 @@ import '@xterm/xterm/css/xterm.css';
 import { useTheme } from '@/components/ThemeProvider';
 import { getTerminalTheme } from '@/utils/terminalTheme';
 import { useTerminal } from '@/contexts/TerminalContext';
+import { fullUrl } from '@/lib/basePath';
 
 interface XTermInstanceProps {
   tabId: string;
@@ -39,9 +40,7 @@ export function XTermInstance({
   }, []);
 
   const endpoint = useMemo(() => {
-    const protocol = window.location.protocol === 'https:' ? 'https:' : 'http:';
-    const host = window.location.host;
-    return `${protocol}//${host}/api/terminal/ws?workspace_id=${workspaceId}&cols=${initialSizeRef.current.cols}&rows=${initialSizeRef.current.rows}`;
+    return fullUrl(`/api/terminal/ws?workspace_id=${workspaceId}&cols=${initialSizeRef.current.cols}&rows=${initialSizeRef.current.rows}`);
   }, [workspaceId]);
 
   const fitTerminal = useCallback(() => {

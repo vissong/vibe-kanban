@@ -17,6 +17,7 @@ import { useUserSystem } from '@/components/ConfigProvider';
 import type { ProfileResponse } from 'shared/types';
 import { useTranslation } from 'react-i18next';
 import { defineModal, type NoProps } from '@/lib/modals';
+import { fullUrl } from '@/lib/basePath';
 
 type OAuthProvider = 'github' | 'google';
 
@@ -116,7 +117,7 @@ const OAuthDialogImpl = NiceModal.create<NoProps>(() => {
     setState({ type: 'waiting', provider });
 
     // Get the current window location as return_to
-    const returnTo = `${window.location.origin}/api/auth/handoff/complete`;
+    const returnTo = fullUrl('/api/auth/handoff/complete');
 
     // Initialize handoff flow
     initHandoff.mutate({ provider, returnTo });

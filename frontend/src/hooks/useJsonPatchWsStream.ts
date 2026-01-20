@@ -2,6 +2,7 @@ import { useEffect, useState, useRef } from 'react';
 import { produce } from 'immer';
 import { applyPatch } from 'rfc6902';
 import type { Operation } from 'rfc6902';
+import { wsPath } from '@/lib/basePath';
 
 type WsJsonPatchMsg = { JsonPatch: Operation[] };
 type WsReadyMsg = { Ready: true };
@@ -96,8 +97,12 @@ export const useJsonPatchWsStream = <T extends object>(
       // Reset finished flag for new connection
       finishedRef.current = false;
 
-      // Convert HTTP endpoint to WebSocket endpoint
-      const wsEndpoint = endpoint.replace(/^http/, 'ws');
+      // Convert endpoint to WebSocket URL
+      // If it's a relative path starting with /, use wsPath to add base path
+      // Otherwise convert http to ws for absolute URLs
+      const wsEndpoint = endpoint.startsWith('/')
+        ? wsPath(endpoint)
+        : endpoint.replace(/^http/, 'ws');
       const ws = new WebSocket(wsEndpoint);
 
       ws.onopen = () => {

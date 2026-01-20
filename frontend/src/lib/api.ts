@@ -1,5 +1,6 @@
 // Import all necessary types from shared types
 
+import { apiPath } from './basePath';
 import {
   ApprovalStatus,
   ApiResponse,
@@ -115,7 +116,7 @@ const makeRequest = async (url: string, options: RequestInit = {}) => {
     headers.set('Content-Type', 'application/json');
   }
 
-  return fetch(url, {
+  return fetch(apiPath(url), {
     ...options,
     headers,
   });
@@ -1009,7 +1010,7 @@ export const imagesApi = {
     const formData = new FormData();
     formData.append('image', file);
 
-    const response = await fetch('/api/images/upload', {
+    const response = await fetch(apiPath('/api/images/upload'), {
       method: 'POST',
       body: formData,
       credentials: 'include',
@@ -1031,7 +1032,7 @@ export const imagesApi = {
     const formData = new FormData();
     formData.append('image', file);
 
-    const response = await fetch(`/api/images/task/${taskId}/upload`, {
+    const response = await fetch(apiPath(`/api/images/task/${taskId}/upload`), {
       method: 'POST',
       body: formData,
       credentials: 'include',
@@ -1061,7 +1062,7 @@ export const imagesApi = {
     formData.append('image', file);
 
     const response = await fetch(
-      `/api/task-attempts/${attemptId}/images/upload`,
+      apiPath(`/api/task-attempts/${attemptId}/images/upload`),
       {
         method: 'POST',
         body: formData,
@@ -1094,7 +1095,7 @@ export const imagesApi = {
   },
 
   getImageUrl: (imageId: string): string => {
-    return `/api/images/${imageId}/file`;
+    return apiPath(`/api/images/${imageId}/file`);
   },
 };
 
@@ -1308,7 +1309,7 @@ export const scratchApi = {
   },
 
   getStreamUrl: (scratchType: ScratchType, id: string): string =>
-    `/api/scratch/${scratchType}/${id}/stream/ws`,
+    apiPath(`/api/scratch/${scratchType}/${id}/stream/ws`),
 };
 
 // Queue API for session follow-up messages
