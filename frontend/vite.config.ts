@@ -49,6 +49,11 @@ export default schemas;
   };
 }
 
+// Calculate proxy path based on BASE_PATH for dev server
+const basePath = process.env.VITE_BASE_PATH || '';
+const normalizedBasePath = basePath && !basePath.startsWith('/') ? `/${basePath}` : basePath;
+const apiProxyPath = normalizedBasePath ? `${normalizedBasePath}/api` : '/api';
+
 export default defineConfig({
   base: process.env.VITE_BASE_PATH || '/',
   plugins: [
@@ -80,10 +85,14 @@ export default defineConfig({
   server: {
     port: parseInt(process.env.FRONTEND_PORT || "3000"),
     proxy: {
-      "/api": {
+      [apiProxyPath]: {
         target: `http://localhost:${process.env.BACKEND_PORT || "3001"}`,
         changeOrigin: true,
         ws: true,
+        // Strip base path prefix when forwarding to backend
+        rewrite: normalizedBasePath
+          ? (path) => path.replace(new RegExp(`^${normalizedBasePath}`), '')
+          : undefined,
       }
     },
     fs: {
